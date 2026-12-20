@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "compiled": "2026-12-20",
+    "season": "S19 棱彩音乐盛典",
+    "patch_baseline": "19.2",
+    "games": [
+      "jinchanchan",
+      "tft_pc"
+    ],
+    "verdict_legend": {
+      "相同": "双源或双端公告确认一致",
+      "不同": "确认存在差异",
+      "未核实": "缺一端结构化数据源，不能宣称相同"
+    },
+    "sources": [
+      "data/champions.json",
+      "data/traits.json",
+      "data/items.json",
+      "data/augments.json",
+      "data/rules.json",
+      "data/unlocks.json",
+      "data/patch-notes.md",
+      "data/jinchanchan-augments-diff.json",
+      "https://teamfighttactics.leagueoflegends.com/en-au/news/game-updates/teamfight-tactics-patch-19-2/"
+    ]
+  },
+  "items": [
+    {
+      "id": "version",
+      "topic": "当前版本与更新节奏",
+      "verdict": "不同",
+      "detail": "云顶PC 19.2：Riot 2026-12-15公告、12-16全球上线，12-18中途小平衡，下版约2027-01-06；金铲铲19.1为12-03、19.1a为12-10、19.2为12-17。赛季同为S19棱彩音乐盛典，但上线差1天、热修复命名/时点不同。",
+      "evidence": "data/patch-notes.md; Riot 19.2官方公告",
+      "impact": "RAG/训练必须带game+patch+日期；同一19.2在12-16至12-17两端数值可能不一致。"
+    },
+    {
+      "id": "roster",
+      "topic": "弈子名单/费用/羁绊归属",
+      "verdict": "相同",
+      "detail": "两端94弈子，费用分布1费15/2费18/3费16/4费22/5费19/7费4；本地DDragon(Riot)与jkzlk(腾讯)名单对齐。",
+      "evidence": "data/champions.json _meta/counts",
+      "impact": "可共用ID/费用/羁绊骨架。"
+    },
+    {
+      "id": "champion_stats",
+      "topic": "弈子属性与技能数值",
+      "verdict": "未核实",
+      "detail": "本地stats/skill仅来自腾讯jkzlk，DDragon/CDragon无S19属性技能，无法逐项与云顶PC实机数值比对。19.2两端公告调整方向大体镜像，但存在转录冲突：艾希攻击特效效能Riot 60%→45%，中文转录60%→40%。",
+      "evidence": "data/champions.json gaps; data/patch-notes.md冲突节",
+      "impact": "模拟器当前战力实为金铲铲口径数值+云顶规则的混合体；做PC决策前需PC数值源或实机抽检，不能宣称已验证相同。"
+    },
+    {
+      "id": "traits",
+      "topic": "羁绊档位与效果",
+      "verdict": "未核实",
+      "detail": "50羁绊名单对齐，49个有档位；描述/档位主要来自jkzlk，Riot侧无结构化档位表可逐项比。19.2羁绊调整两端公告大体镜像（法师/心之钢/爵士/真实伤害等）。",
+      "evidence": "data/traits.json",
+      "impact": "羁绊骨架可共用，效果数值按game+patch分开维护。"
+    },
+    {
+      "id": "items",
+      "topic": "装备池与数值",
+      "verdict": "不同",
+      "detail": "共同装备170件；jkzlk装备总表172、其中20件不在DDragon（灌铅骰子、各类锻造器、商店回溯器、补剂、本命选择器等，多为消耗品/机制道具）。装备属性文本以jkzlk为准，CDragon effects为空，精确数值等同性未核实。",
+      "evidence": "data/items.json counts/extra",
+      "impact": "PC模拟/RAG应过滤金铲铲机制道具；装备数值分game维护。"
+    },
+    {
+      "id": "augments",
+      "topic": "海克斯池（含独占）",
+      "verdict": "不同",
+      "detail": "DDragon 346个；jkzlk 364个、24个不在DDragon（金字塔骗局2-8级、手气不错、暴击符文、蘑菇大礼包、获得21/28金币等）；金铲铲图鉴页355个，去重后新增15个已入RAG。双源可比173个梯级100%一致。",
+      "evidence": "data/augments.json; data/jinchanchan-augments-diff.json",
+      "impact": "海克斯池必须分game维护；PC训练样本须剔除金铲铲独占海克斯，RAG检索按game过滤。"
+    },
+    {
+      "id": "shop_odds",
+      "topic": "商店概率",
+      "verdict": "未核实",
+      "detail": "本地概率表来自云顶数据站(metatft/noxu/tftclimb)一致数值，腾讯/Riot均未公布官方表，金铲铲是否完全一致无官方明文。7费解锁后按5费列出现。",
+      "evidence": "data/rules.json shop_odds_percent",
+      "impact": "模拟器概率暂按云顶口径；金铲铲侧标注假设，待实机统计验证。"
+    },
+    {
+      "id": "pool",
+      "topic": "卡池数量",
+      "verdict": "未核实",
+      "detail": "云顶数据站：1费30/2费25/3费18/4费10/5费9/7费9张，全池1615张，共享卡池。金铲铲官方未公布对照表。",
+      "evidence": "data/rules.json champion_pool",
+      "impact": "同商店概率，分game标注来源。"
+    },
+    {
+      "id": "economy",
+      "topic": "利息/连胜/基础收入",
+      "verdict": "未核实",
+      "detail": "通用规则：基础收入2/2/3/4/5、利息每10金+1上限5、连胜连败2-4连+1/5连+2/6连+3、胜场+1。S19数据站沿用，未见两端改动公告，但无双端官方表逐项核对。",
+      "evidence": "data/rules.json economy",
+      "impact": "可暂共用，标注通用规则沿用。"
+    },
+    {
+      "id": "xp",
+      "topic": "经验与升级",
+      "verdict": "未核实",
+      "detail": "买经验4金=4经验、每回合+2；升3/4/5/6/7/8/9/10需2/6/10/20/36/60/68/68，10→11缺口。来源为云顶数据站，金铲铲对照未核实。",
+      "evidence": "data/rules.json experience_leveling",
+      "impact": "升级节奏样本带game字段；11级经验勿编造。"
+    },
+    {
+      "id": "unlock",
+      "topic": "解锁机制",
+      "verdict": "相同",
+      "detail": "两端均为94弈子32个需任务解锁，达成后下一次商店刷新出现，分灵活选项/核心阵容/追逐挑战；19.2解锁条件无变更。冲突：莫德凯撒中文表9独特星级 vs Riot总览10，未找到官方更正。解锁细则（共享池/不买降概率）仅16.1公告，S19沿用未重述。",
+      "evidence": "data/unlocks.json; data/rules.json unlockable_32",
+      "impact": "解锁名单/条件可共用，冲突条目标记；细则在模拟器中标假设。"
+    },
+    {
+      "id": "rounds",
+      "topic": "回合结构",
+      "verdict": "相同",
+      "detail": "1-1开局奇遇、1-2~1-4野怪、x-4选秀、x-7野怪、海克斯2-1/3-2/4-2，两端公告与数据站一致。19.2开局奇遇回合计数口径两端同步统一。",
+      "evidence": "data/rules.json round_structure",
+      "impact": "回合骨架可共用。"
+    },
+    {
+      "id": "carousel_pve",
+      "topic": "选秀/野怪掉落",
+      "verdict": "未核实",
+      "detail": "选秀回合2-4起每阶段x-4、野怪2-7石甲虫/3-7狼/4-7锋喙鸟/5-7起Boss，结构相同；选秀弈子费用/装备档位、野怪掉落包概率本地未抓取，两端是否一致未核实。",
+      "evidence": "data/rules.json gaps",
+      "impact": "掉落概率勿共用假设，需分game采集。"
+    },
+    {
+      "id": "prismatic_quests",
+      "topic": "棱彩任务/动态音乐/开局奇遇",
+      "verdict": "相同",
+      "detail": "S19赛季机制两端共有：棱彩任务解锁羁绊棱彩层、动态音乐、开局奇遇；19.2奇遇调整（金币订阅/超级巨星）两端镜像。",
+      "evidence": "data/rules.json season_mechanics_s19",
+      "impact": "机制骨架共用，具体任务条件数值分patch维护。"
+    },
+    {
+      "id": "exclusive_modes",
+      "topic": "独占模式与运营内容",
+      "verdict": "不同",
+      "detail": "金铲铲有大橘大利、英雄联盟传奇、胖胖龙游乐场、时空裂痕等独占/返场模式与独立运营活动；云顶PC无对应。金铲铲另有PC版(BETA，12-03上线、与手游互通)，与云顶PC账号/数据不互通。双人作战两端都有且19.2同步下调经济。",
+      "evidence": "data/patch-notes.md; 公开官方公告",
+      "impact": "独占模式数据不得混入PC排位训练/RAG；状态JSON须带game+mode。"
+    },
+    {
+      "id": "account_ui",
+      "topic": "账号/界面/操作",
+      "verdict": "不同",
+      "detail": "账号数据不互通；界面布局、操作方式、模型渲染精度不同（此前已确认）。",
+      "evidence": "公开资料",
+      "impact": "识别层分game训练，决策层共用骨架。"
+    }
+  ],
+  "separate_maintenance": [
+    "海克斯池（金铲铲独占24+图鉴新增15）",
+    "装备机制道具（jkzlk独有20）",
+    "弈子/羁绊/装备精确数值（按game+patch）",
+    "版本与热修复时间线",
+    "独占模式数据",
+    "识别层界面模板"
+  ],
+  "shared": [
+    "弈子名单/费用/羁绊骨架",
+    "解锁名单与条件（除莫德凯撒冲突）",
+    "回合结构与海克斯节点",
+    "赛季机制骨架",
+    "经济规则（暂定，标注沿用）"
+  ],
+  "simulator_warning": "当前模拟器=jkzlk(金铲铲)弈子数值 + 云顶数据站概率/卡池/经验 的混合口径，未经PC实机校准；用于PC决策前须加game profile并抽检数值。",
+  "rag_training_rules": [
+    "每条知识/样本带game+patch+source+date",
+    "PC检索过滤金铲铲独占海克斯/装备/模式",
+    "状态JSON增加game与mode字段",
+    "冲突数值保留双值并标来源，不强行合并"
+  ]
+}
